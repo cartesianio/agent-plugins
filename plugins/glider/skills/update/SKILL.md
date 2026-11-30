@@ -22,8 +22,7 @@ Read the skill list you already see in this conversation: the name and
 description of every Skill on the user's account. A company Skill's description
 ends with a version stamp, `(glider <name> v<version>)` or
 `(glider <name> v<version> pinned)`, such as `(glider security-review v1.4.0)`.
-A stamp may carry more after these, such as ` plugin:<id>`; ignore it. Take
-the name and the installed version from the stamp, not from the Skill's
+Take the name and the installed version from the stamp, not from the Skill's
 listed name. A stamp with `pinned` after the version marks a pinned Skill.
 
 - **A name was given**: the first word of `$ARGUMENTS`, or the Skill the user
@@ -117,9 +116,10 @@ result gives `name`, `version`, `download.url`, `download.file_name` and
 Do not repeat the result's own `instructions` line.
 
 Glider allows one user five `download` calls a minute, so make at most five
-in one reply, retries included. When `download` answers `retry_later`, call
-it once more for that Skill only if that is not a sixth call. If Skills
-remain after the fifth call, or the second try answers `retry_later` too,
+in one reply, retries included. When `download` answers `retry_later` or
+`rate_limited`, call it once more for that Skill only if that is not a sixth
+call; for `rate_limited`, wait a few seconds first. If Skills remain after the fifth
+call, or the second try answers `retry_later` or `rate_limited` too,
 stop calling `download`, carry on to step 4 with the Skills you have, and
 after the last Skill in step 4 say
 `Glider: still to update: <name> v<released>, <name> v<released>. Say "update the rest" in a minute.`
@@ -179,10 +179,16 @@ they ask.
 
 ## When a Glider tool returns an error
 
-- `retry_later` from `download`: step 3 says when to retry and what to do
-  after.
-- `retry_later` from `list`: call it once more with the same arguments. If
-  it fails again, tell the user Glider is busy and to try again shortly.
+- `retry_later` or `rate_limited` from `download`: step 3 says when to retry
+  and what to do after.
+- `retry_later` from `list`: call it once more, right away, with the same
+  arguments.
+- `rate_limited` from `list`: wait a few seconds, then call it once more with the
+  same arguments.
+- If that second `list` call answers `retry_later` or `rate_limited`, make
+  no further call. Tell the user Glider is busy and to try again shortly for
+  `retry_later`, or that they've made a lot of Glider requests in a short
+  time and to try again in a minute for `rate_limited`.
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says.
 

@@ -77,19 +77,28 @@ section. Never show the raw error.
 - `not_owner`: say
   `Glider: <name> belongs to someone else in your company, so you can't release it. Ask its owner to release it.`
   Never name or guess the owner.
-- `retry_later`:
-  - If the message says the Skill is being removed from the organization, do
-    not retry. Say
-    `Glider: <name> is being removed from your company, so nothing was released. Only Glider staff can finish removing it; contact them if it stays stuck.`
-  - Otherwise call the same tool once more, right away, with the same
-    arguments, writing nothing before or between the calls. If it succeeds,
-    carry on as if the first call had worked. If it fails the same way, say
+- `retry_later` saying the Skill is being removed from the organization: do
+  not retry. Say
+  `Glider: <name> is being removed from your company, so nothing was released. Only Glider staff can finish removing it; contact them if it stays stuck.`
+- Any other `retry_later`: call the same tool once more, right away, with
+  the same arguments, writing nothing before or between the calls.
+- `rate_limited`: wait a few seconds, then call the same tool once more with
+  the same arguments, writing nothing before or between the calls.
+- After either retry: if it succeeds, carry on as if the first call had
+  worked. If it answers `retry_later` or `rate_limited`, make no further call
+  and say the line for the code it answered:
+  - `retry_later` saying the Skill is being removed: the line above.
+  - Any other `retry_later`:
     `Glider is busy right now and nothing was released. Try again shortly.`
-    If it fails another way, answer for that case.
+  - `rate_limited`:
+    `Glider has had a lot of requests from you in a short time, so nothing was released. Try again in a minute.`
+
+  If it fails another way, answer for that case.
+
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says, and that nothing was released.
 
-Do not retry anything except `retry_later`.
+Do not retry anything except `retry_later` and `rate_limited`.
 
 ## Rules for every Glider answer
 

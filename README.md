@@ -14,7 +14,7 @@ install them with `/glider`.
 - **ChatGPT (workspace admin):** add the Glider MCP server first, then import
   the `chatgpt` folder:
   1. In Plugins, select + → Add custom MCP server. Enter the URL
-     `https://mcp.cartesian.io/mcp`, choose OAuth, tick "I understand and want
+     `https://mcp.glider.build/mcp`, choose OAuth, tick "I understand and want
      to continue", select Create as a plugin, then install it.
   2. If the Glider MCP server lists no tools, open it in ChatGPT Settings →
      Plugins, click Connect and sign in.

@@ -2,7 +2,7 @@
   "mcpServers": {
     "glider": {
       "type": "http",
-      "url": "https://mcp.cartesian.io/mcp"
+      "url": "https://mcp.glider.build/mcp"
     }
   }
 }

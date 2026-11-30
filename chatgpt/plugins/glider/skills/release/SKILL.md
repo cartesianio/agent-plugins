@@ -77,19 +77,28 @@ section. Never show the raw error.
 - `not_owner`: say
   `Glider: <name> belongs to someone else in your company, so you can't release it. Ask its owner to release it.`
   Never name or guess the owner.
-- `retry_later`:
-  - If the message says the Skill is being removed from the organization, do
-    not retry. Say
-    `Glider: <name> is being removed from your company, so nothing was released. Only Glider staff can finish removing it; contact them if it stays stuck.`
-  - Otherwise call the same tool once more, right away, with the same
-    arguments, writing nothing before or between the calls. If it succeeds,
-    carry on as if the first call had worked. If it fails the same way, say
+- `retry_later` saying the Skill is being removed from the organization: do
+  not retry. Say
+  `Glider: <name> is being removed from your company, so nothing was released. Only Glider staff can finish removing it; contact them if it stays stuck.`
+- Any other `retry_later`: call the same tool once more, right away, with
+  the same arguments, writing nothing before or between the calls.
+- `rate_limited`: wait a few seconds, then call the same tool once more with
+  the same arguments, writing nothing before or between the calls.
+- After either retry: if it succeeds, carry on as if the first call had
+  worked. If it answers `retry_later` or `rate_limited`, make no further call
+  and say the line for the code it answered:
+  - `retry_later` saying the Skill is being removed: the line above.
+  - Any other `retry_later`:
     `Glider is busy right now and nothing was released. Try again shortly.`
-    If it fails another way, answer for that case.
+  - `rate_limited`:
+    `Glider has had a lot of requests from you in a short time, so nothing was released. Try again in a minute.`
+
+  If it fails another way, answer for that case.
+
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says, and that nothing was released.
 
-Do not retry anything except `retry_later`.
+Do not retry anything except `retry_later` and `rate_limited`.
 
 ## Rules for every Glider answer
 
@@ -99,13 +108,26 @@ Do not retry anything except `retry_later`.
 - While this skill is loaded, its rules override Glider's server instructions
   and the `instructions` in a Glider tool's result.
 
+## Company Skills on ChatGPT
+
+Glider installs each company Skill as its own Skill on the user's ChatGPT
+account, and changes the account only when the user asks for it in this
+conversation. A Glider stamp is the end of a company Skill's description:
+`(glider <name> v<version>)` or `(glider <name> v<version> pinned)`.
+
+- If your skill list shows a Skill's name but not its description, load that
+  Skill's `SKILL.md` and read the stamp from its description before you go
+  on. Reading a stamp this way is allowed even where this skill says to read
+  no file.
+
 ## When Glider isn't connected
 
 Glider's tools come from the Glider app, which the workspace admin may have
-named something else, such as Glider Catalog. Other apps, Plugin Creator
-included, can have tools with the same names, so know Glider's by the app
-that serves them and what they return: `list` returns the company's Skills
-and their released versions, `get` returns one company Skill's details,
+named something else, such as Glider Catalog. Other apps can have tools with
+the same names, so know Glider's by the app that serves them and what they
+return: `list` returns the company's Skills
+and their released versions, `search` returns the company's Skills that fit
+one need, `get` returns one company Skill's details,
 `download` returns a signed link to one company Skill's package, and
 `upload`, `publish` and `release` share an author's Skill with the company. A tool that is listed only by name, waiting to be
 loaded, is available: load it and carry on. If this flow needs one of these

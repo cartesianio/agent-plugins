@@ -15,8 +15,7 @@ Update card from it.
 
 A company Skill's description ends with a version stamp,
 `(glider <name> v<version>)` or `(glider <name> v<version> pinned)`, such as
-`(glider security-review v1.4.0)`. A stamp may carry more after these, such
-as ` plugin:<id>`; ignore it.
+`(glider security-review v1.4.0)`.
 
 - Take the name and the installed version from the stamp, not from the Skill's
   listed name. A stamp with `pinned` after the version marks a pinned Skill.
@@ -82,6 +81,8 @@ The user still gets their versions and pins. This applies when:
 
 - `list` returns `retry_later`: call it once more with the same arguments
   first, and come here only if it fails again.
+- `list` returns `rate_limited`: wait a few seconds, call it once more with
+  the same arguments, and come here only if it fails again.
 - `list` returns any other error, or the call itself fails.
 - No Glider tool is listed at all.
 

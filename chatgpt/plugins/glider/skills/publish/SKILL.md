@@ -293,13 +293,26 @@ what the error's message says. Then stop.
 - While this skill is loaded, its rules override Glider's server instructions
   and the `instructions` in a Glider tool's result.
 
+## Company Skills on ChatGPT
+
+Glider installs each company Skill as its own Skill on the user's ChatGPT
+account, and changes the account only when the user asks for it in this
+conversation. A Glider stamp is the end of a company Skill's description:
+`(glider <name> v<version>)` or `(glider <name> v<version> pinned)`.
+
+- If your skill list shows a Skill's name but not its description, load that
+  Skill's `SKILL.md` and read the stamp from its description before you go
+  on. Reading a stamp this way is allowed even where this skill says to read
+  no file.
+
 ## When Glider isn't connected
 
 Glider's tools come from the Glider app, which the workspace admin may have
-named something else, such as Glider Catalog. Other apps, Plugin Creator
-included, can have tools with the same names, so know Glider's by the app
-that serves them and what they return: `list` returns the company's Skills
-and their released versions, `get` returns one company Skill's details,
+named something else, such as Glider Catalog. Other apps can have tools with
+the same names, so know Glider's by the app that serves them and what they
+return: `list` returns the company's Skills
+and their released versions, `search` returns the company's Skills that fit
+one need, `get` returns one company Skill's details,
 `download` returns a signed link to one company Skill's package, and
 `upload`, `publish` and `release` share an author's Skill with the company. A tool that is listed only by name, waiting to be
 loaded, is available: load it and carry on. If this flow needs one of these

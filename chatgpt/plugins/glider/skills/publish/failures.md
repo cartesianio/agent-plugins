@@ -24,8 +24,8 @@ further call for it, not even a fresh `upload` or corrected metadata, and say
 
 Three second failures are answered differently:
 
-- Both failures were a plain `retry_later`: say the busy line under
-  `retry_later` below instead.
+- Both failures were a plain `retry_later`, or both `rate_limited`: say that
+  code's line below instead.
 - The error's answer below makes no further call, or waits for the user
   (`not_owner`, a bad package, a bad version): give that answer.
 - `publish` has an unknown outcome, or answers `version_exists` for a version
@@ -82,6 +82,13 @@ zip is kept for at least a day: a lapsed link needs no new `upload`.
     `Glider is busy right now and nothing was published. Ask Glider to publish again shortly.`
     If it fails another way, or the step had already failed once, "Two
     failures end the flow" applies.
+- **`rate_limited`**: nothing was published. If this is the step's first
+  failure, wait a few seconds, then call the same tool once more with the
+  same arguments, saying nothing. For `publish` that is `publish` alone, since
+  the uploaded zip is kept. If it fails the same way, say only
+  `Glider has had a lot of requests from you in a short time, so nothing was published. Ask Glider to publish again in a minute.`
+  If it fails another way, or the step had already failed once, "Two failures
+  end the flow" applies.
 - **Any other error**: say in one line, in your own words, what the error's
   message says, and that nothing was published.
 
@@ -107,7 +114,8 @@ Call the Glider `download` tool with `name` and `version`, before any other
   again, once, with the same arguments. If it has failed twice, say the
   failed-twice line above.
 - **Anything else**: you can't tell, so never say nothing was published and
-  do not call `publish`. For `retry_later`, call `download` once more first.
+  do not call `publish`. For `retry_later`, call `download` once more first;
+  for `rate_limited`, wait a few seconds and then call it once more first.
   Then say
   `Glider couldn't tell whether <name> v<version> was published. Ask again in a moment: if Glider says v<version> already exists, it went through.`
   `If it did, release it to everyone: say "release <name> <version>"`

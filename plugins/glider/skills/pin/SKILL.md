@@ -18,8 +18,7 @@ copy they have.
 
 Read the skill list you already see in this conversation. A company Skill's
 description ends with a version stamp, `(glider <name> v<version>)` or
-`(glider <name> v<version> pinned)`. A stamp may carry more after these, such
-as ` plugin:<id>`; ignore it. Take the name and the installed version,
+`(glider <name> v<version> pinned)`. Take the name and the installed version,
 `<installed>` below, from the stamp, not from the Skill's listed name.
 
 The name is the first word of `$ARGUMENTS`, or the Skill the user named in
@@ -122,8 +121,14 @@ user means by its name or description.
 
 ## When a Glider tool returns an error
 
-- `retry_later`: call the tool once more with the same arguments. If it
-  fails again, tell the user Glider is busy and to try again in a minute.
+- `retry_later`: call the tool once more, right away, with the same
+  arguments.
+- `rate_limited`: wait a few seconds, then call the tool once more with the
+  same arguments.
+- If that second call answers `retry_later` or `rate_limited`, make no
+  further call. Tell the user Glider is busy and to try again in a minute for
+  `retry_later`, or that they've made a lot of Glider requests in a short
+  time and to try again in a minute for `rate_limited`.
 - `unknown_version`:
   - The Skill is installed: say
     `Glider: your company no longer keeps v<installed> of <name>, so Glider can't pin it. /glider:update <name> moves you to the released version.`

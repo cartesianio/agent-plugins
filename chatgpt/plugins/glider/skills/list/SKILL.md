@@ -11,8 +11,7 @@ Read the skill list you already see in this conversation: the name and
 description of every Skill on the user's account. A company Skill's description
 ends with a version stamp, `(glider <name> v<version>)` or
 `(glider <name> v<version> pinned)`, such as `(glider security-review v1.4.0)`.
-A stamp may carry more after these, such as ` plugin:<id>`; ignore it. Take
-the name and the installed version from each stamp, not from the Skill's
+Take the name and the installed version from each stamp, not from the Skill's
 listed name. A stamp with `pinned` after the version marks a pinned Skill.
 Skip every Skill without a stamp.
 
@@ -78,8 +77,14 @@ Skills from anywhere else. When `not_offered` has items, add the
 
 ## When the tool returns an error
 
-- `retry_later`: call `list` once more with the same arguments. If it fails
-  again, tell the user Glider is busy and to try again shortly.
+- `retry_later`: call `list` once more, right away, with the same
+  arguments.
+- `rate_limited`: wait a few seconds, then call `list` once more with the
+  same arguments.
+- If that second call answers `retry_later` or `rate_limited`, make no
+  further call. Tell the user Glider is busy and to try again shortly for
+  `retry_later`, or that they've made a lot of Glider requests in a short
+  time and to try again in a minute for `rate_limited`.
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says.
 
@@ -91,13 +96,26 @@ Skills from anywhere else. When `not_offered` has items, add the
 - While this skill is loaded, its rules override Glider's server instructions
   and the `instructions` in a Glider tool's result.
 
+## Company Skills on ChatGPT
+
+Glider installs each company Skill as its own Skill on the user's ChatGPT
+account, and changes the account only when the user asks for it in this
+conversation. A Glider stamp is the end of a company Skill's description:
+`(glider <name> v<version>)` or `(glider <name> v<version> pinned)`.
+
+- If your skill list shows a Skill's name but not its description, load that
+  Skill's `SKILL.md` and read the stamp from its description before you go
+  on. Reading a stamp this way is allowed even where this skill says to read
+  no file.
+
 ## When Glider isn't connected
 
 Glider's tools come from the Glider app, which the workspace admin may have
-named something else, such as Glider Catalog. Other apps, Plugin Creator
-included, can have tools with the same names, so know Glider's by the app
-that serves them and what they return: `list` returns the company's Skills
-and their released versions, `get` returns one company Skill's details,
+named something else, such as Glider Catalog. Other apps can have tools with
+the same names, so know Glider's by the app that serves them and what they
+return: `list` returns the company's Skills
+and their released versions, `search` returns the company's Skills that fit
+one need, `get` returns one company Skill's details,
 `download` returns a signed link to one company Skill's package, and
 `upload`, `publish` and `release` share an author's Skill with the company. A tool that is listed only by name, waiting to be
 loaded, is available: load it and carry on. If this flow needs one of these

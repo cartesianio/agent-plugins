@@ -11,8 +11,7 @@ Read the skill list you already see in this conversation: the name and
 description of every Skill on the user's account. A company Skill's description
 ends with a version stamp, `(glider <name> v<version>)` or
 `(glider <name> v<version> pinned)`, such as `(glider security-review v1.4.0)`.
-A stamp may carry more after these, such as ` plugin:<id>`; ignore it. Take
-the name and the installed version from each stamp, not from the Skill's
+Take the name and the installed version from each stamp, not from the Skill's
 listed name. A stamp with `pinned` after the version marks a pinned Skill.
 Skip every Skill without a stamp.
 
@@ -78,8 +77,14 @@ Skills from anywhere else. When `not_offered` has items, add the
 
 ## When the tool returns an error
 
-- `retry_later`: call `list` once more with the same arguments. If it fails
-  again, tell the user Glider is busy and to try again shortly.
+- `retry_later`: call `list` once more, right away, with the same
+  arguments.
+- `rate_limited`: wait a few seconds, then call `list` once more with the
+  same arguments.
+- If that second call answers `retry_later` or `rate_limited`, make no
+  further call. Tell the user Glider is busy and to try again shortly for
+  `retry_later`, or that they've made a lot of Glider requests in a short
+  time and to try again in a minute for `rate_limited`.
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says.
 
