@@ -61,15 +61,15 @@ zip is kept for at least a day: a lapsed link needs no new `upload`.
     `Glider: "<version>" isn't a version Glider can publish. A version is three numbers such as 1.2.0, with no leading zeros and no suffix. Nothing was published. Which version should it be?`
     With the answer, run step 7 again from `upload` with that version and the
     same zip, without showing the summary again.
-  - **Bad metadata** (too many use cases or environment requirements, or one
-    too long; the uploaded zip is kept): shorten each entry over 200
-    characters and keep the first 10, then call `publish` alone, once, with
+  - **Bad metadata** (too many use cases or setup requirements
+    (`environment_requirements`), or one too long; the uploaded zip is kept):
+    shorten each entry over 200 characters and keep the first 10, then call `publish` alone, once, with
     the corrected lists. Do not `upload` or `PUT` again. On success, report
     as in step 8 and add one line saying what you changed.
-  - **Bad package** (the uploaded package can't be published; the uploaded
-    zip has been removed): do not retry. Put what was wrong in your own words
-    from the message:
-    `Glider: the catalog refused the package: <what was wrong>. Nothing was published. Fix the Skill and ask Glider to publish again.`
+  - **Bad package** (this Skill can't be published; this upload has been
+    removed): do not retry. Put what was wrong, and how to fix it, in your
+    own words from the message:
+    `Glider: the catalog refused this Skill: <what was wrong and how to fix it>. Nothing was published. Fix the Skill and ask Glider to publish again.`
 - **`retry_later`** is one of three cases, told apart by the message:
   - **The Skill is being removed from the organization**: do not retry.
     `Glider: <name> is being removed from your company, so nothing was published. Only Glider staff can finish removing it.`

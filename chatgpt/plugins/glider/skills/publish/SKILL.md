@@ -314,7 +314,7 @@ return: `list` returns the company's Skills
 and their released versions, `search` returns the company's Skills that fit
 one need, `get` returns one company Skill's details,
 `download` returns a signed link to one company Skill's package, and
-`upload`, `publish` and `release` share an author's Skill with the company. A tool that is listed only by name, waiting to be
+`upload`, `publish`, `release` and `unpublish` share an author's Skill with the company, or take it back out of the catalog. A tool that is listed only by name, waiting to be
 loaded, is available: load it and carry on. If this flow needs one of these
 tools and none is listed at all, don't retry and don't guess the company
 catalog. Say that Glider isn't connected yet, so you can't see the company's

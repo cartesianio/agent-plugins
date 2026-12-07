@@ -7,9 +7,6 @@ var __export = (target, all) => {
 // src/hooks/stop/output.ts
 var silent = {};
 
-// src/session/transcript.ts
-import fs from "node:fs";
-
 // ../../../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
@@ -19727,7 +19724,168 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
+// src/features/look/recommend-call.ts
+var INTENT_MAX_LENGTH = 500;
+var CONVERSATION_ID_MAX_LENGTH = 128;
+var LIST_MAX_ITEMS = 50;
+var LIST_ITEM_MAX_LENGTH = 64;
+var nameList = external_exports.array(external_exports.string().max(LIST_ITEM_MAX_LENGTH)).max(LIST_MAX_ITEMS);
+var recommendInputSchema = external_exports.strictObject({
+  intent: external_exports.string().min(1).max(INTENT_MAX_LENGTH),
+  conversation_id: external_exports.string().max(CONVERSATION_ID_MAX_LENGTH).optional(),
+  used: nameList.optional(),
+  shown: nameList.optional(),
+  stack: nameList.optional(),
+  window_keywords: nameList.optional(),
+  prompt_terms: nameList.optional()
+});
+var egressInputSchema = recommendInputSchema.catchall(nameList);
+var lookFieldsSchema = recommendInputSchema.omit({ intent: true });
+var recommendResultSchema = external_exports.object({
+  recommendations: external_exports.array(
+    external_exports.object({ name: external_exports.string(), title: external_exports.string(), summary: external_exports.string() }).loose()
+  ),
+  display: external_exports.string(),
+  instructions: external_exports.string()
+}).loose();
+
+// src/session/state.ts
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path2 from "node:path";
+
+// src/runtime/paths.ts
+import path from "node:path";
+function dataDirOf(env) {
+  return env["GLIDER_DATA_DIR"] || env["CLAUDE_PLUGIN_DATA"] || void 0;
+}
+var sessionsDirOf = (dataDir) => path.join(dataDir, "sessions");
+var eventLogFileOf = (dataDir) => path.join(dataDir, "logs", "hook-events.jsonl");
+function sessionFileOf(dataDir, sessionId) {
+  const safe = sessionId.replace(/[^A-Za-z0-9_.-]/g, "_").slice(0, 120);
+  return path.join(sessionsDirOf(dataDir), `${safe || "unknown-session"}.json`);
+}
+
+// src/session/state.ts
+var fileSchema = external_exports.record(external_exports.string(), external_exports.unknown());
+var sessionSlice = (key, schema) => ({ key, schema });
+var LOCK_POLL_MS = 10;
+function readJson(file2) {
+  try {
+    return JSON.parse(fs.readFileSync(file2, "utf8"));
+  } catch {
+    return void 0;
+  }
+}
+function writeJsonAtomic(file2, value) {
+  fs.mkdirSync(path2.dirname(file2), { recursive: true });
+  const tmp = `${file2}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(value));
+  fs.renameSync(tmp, file2);
+}
+var isExisting = (error62) => error62?.code === "EEXIST";
+var sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function withLock(lockDir, { lockWaitMs = 2e3, lockStaleMs = 1e4 }, work) {
+  fs.mkdirSync(path2.dirname(lockDir), { recursive: true });
+  const deadline = Date.now() + lockWaitMs;
+  for (; ; ) {
+    try {
+      fs.mkdirSync(lockDir);
+      break;
+    } catch (error62) {
+      if (!isExisting(error62)) throw error62;
+      try {
+        if (Date.now() - fs.statSync(lockDir).mtimeMs > lockStaleMs) {
+          fs.rmdirSync(lockDir);
+          continue;
+        }
+      } catch {
+        continue;
+      }
+      if (Date.now() >= deadline)
+        throw new Error(`session lock held too long: ${lockDir}`);
+      sleepSync(LOCK_POLL_MS);
+    }
+  }
+  try {
+    return work();
+  } finally {
+    try {
+      fs.rmdirSync(lockDir);
+    } catch {
+    }
+  }
+}
+function sliceOf(file2, slice) {
+  const parsed = slice.schema.safeParse(file2[slice.key] ?? {});
+  return parsed.success ? parsed.data : slice.schema.parse({});
+}
+var lockDirOf = (dataDir, sessionId) => `${sessionFileOf(dataDir, sessionId)}.lock`;
+function createSessionStore(dataDir, lockOptions = {}) {
+  const read = (sessionId) => {
+    const parsed = fileSchema.safeParse(
+      readJson(sessionFileOf(dataDir, sessionId))
+    );
+    return parsed.success ? parsed.data : {};
+  };
+  return {
+    load: (sessionId, slice) => sliceOf(read(sessionId), slice),
+    update(sessionId, slice, change) {
+      return withLock(lockDirOf(dataDir, sessionId), lockOptions, () => {
+        const file2 = read(sessionId);
+        const next = change(sliceOf(file2, slice));
+        writeJsonAtomic(sessionFileOf(dataDir, sessionId), {
+          ...file2,
+          [slice.key]: next
+        });
+        return next;
+      });
+    }
+  };
+}
+
+// src/features/look/state.ts
+var pendingLookSchema = external_exports.object({
+  input: lookFieldsSchema,
+  createdAt: external_exports.string(),
+  instructedAt: external_exports.string().optional(),
+  // When the model's call passed the check at egress (PreToolUse).
+  checkedAt: external_exports.string().optional(),
+  // When a Stop hook saw the turn end without the call. Only the next prompt
+  // ends the look: a sibling Stop hook that blocks continues the same turn,
+  // and the call may still come in it.
+  turnEndedAt: external_exports.string().optional(),
+  // The prompt number and cascade step that started the look.
+  turn: external_exports.number().int().nonnegative().optional(),
+  step: external_exports.string().optional(),
+  // The prompt a Topic starts on, clipped; absent on a refresh, which keeps
+  // the Topic's own start prompt.
+  startedOnPrompt: external_exports.string().optional()
+});
+var lookStateSchema = external_exports.object({
+  intent: external_exports.string().optional(),
+  // The prompt the current Topic started on: the judge's reference point.
+  intentStartedOnPrompt: external_exports.string().optional(),
+  intentStartedAt: external_exports.string().optional(),
+  // Whether the last call of the model's own that passed the check started
+  // the Topic. A Topic can exist without a start prompt, so its failure
+  // handler cannot tell from that alone.
+  ownCallStartedTopic: external_exports.boolean().optional(),
+  turnsOnIntent: external_exports.number().int().nonnegative().default(0),
+  // A look from an older build's shape is dropped, not the whole slice.
+  pendingLook: pendingLookSchema.optional().catch(void 0),
+  // Catalog names already recommended in this session, oldest first. Named as
+  // the `recommend` contract names the field.
+  shown: external_exports.array(external_exports.string()).default([]),
+  // Instructed calls denied at egress since the last one that passed.
+  missedLooks: external_exports.number().int().nonnegative().default(0),
+  hasGivenDegradedNote: external_exports.boolean().default(false),
+  lastRecommendationTurn: external_exports.number().int().nonnegative().optional()
+});
+var lookSlice = sessionSlice("look", lookStateSchema);
+
 // src/session/transcript.ts
+import fs2 from "node:fs";
 var transcriptRowSchema = external_exports.object({
   type: external_exports.string().optional(),
   subtype: external_exports.string().optional(),
@@ -19754,18 +19912,18 @@ function readTranscriptTail(file2, maxBytes = TAIL_BYTES) {
   if (!file2) return [];
   let fd;
   try {
-    fd = fs.openSync(file2, "r");
-    const { size } = fs.fstatSync(fd);
+    fd = fs2.openSync(file2, "r");
+    const { size } = fs2.fstatSync(fd);
     const start = Math.max(0, size - maxBytes);
     const buffer = Buffer.alloc(size - start);
-    fs.readSync(fd, buffer, 0, buffer.length, start);
+    fs2.readSync(fd, buffer, 0, buffer.length, start);
     let text2 = buffer.toString("utf8");
     if (start > 0) text2 = text2.slice(text2.indexOf("\n") + 1);
     return parseRows(text2);
   } catch {
     return [];
   } finally {
-    if (fd !== void 0) fs.closeSync(fd);
+    if (fd !== void 0) fs2.closeSync(fd);
   }
 }
 var fileTranscriptReader = {
@@ -19833,101 +19991,6 @@ function turnUsageOf(rows) {
   return usage.messages > 0 ? usage : void 0;
 }
 
-// src/session/state.ts
-import crypto from "node:crypto";
-import fs2 from "node:fs";
-import path2 from "node:path";
-
-// src/runtime/paths.ts
-import path from "node:path";
-function dataDirOf(env) {
-  return env["GLIDER_DATA_DIR"] || env["CLAUDE_PLUGIN_DATA"] || void 0;
-}
-var sessionsDirOf = (dataDir) => path.join(dataDir, "sessions");
-var eventLogFileOf = (dataDir) => path.join(dataDir, "logs", "hook-events.jsonl");
-function sessionFileOf(dataDir, sessionId) {
-  const safe = sessionId.replace(/[^A-Za-z0-9_.-]/g, "_").slice(0, 120);
-  return path.join(sessionsDirOf(dataDir), `${safe || "unknown-session"}.json`);
-}
-
-// src/session/state.ts
-var fileSchema = external_exports.record(external_exports.string(), external_exports.unknown());
-var sessionSlice = (key, schema) => ({ key, schema });
-var LOCK_POLL_MS = 10;
-function readJson(file2) {
-  try {
-    return JSON.parse(fs2.readFileSync(file2, "utf8"));
-  } catch {
-    return void 0;
-  }
-}
-function writeJsonAtomic(file2, value) {
-  fs2.mkdirSync(path2.dirname(file2), { recursive: true });
-  const tmp = `${file2}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
-  fs2.writeFileSync(tmp, JSON.stringify(value));
-  fs2.renameSync(tmp, file2);
-}
-var isExisting = (error62) => error62?.code === "EEXIST";
-var sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-function withLock(lockDir, { lockWaitMs = 2e3, lockStaleMs = 1e4 }, work) {
-  fs2.mkdirSync(path2.dirname(lockDir), { recursive: true });
-  const deadline = Date.now() + lockWaitMs;
-  for (; ; ) {
-    try {
-      fs2.mkdirSync(lockDir);
-      break;
-    } catch (error62) {
-      if (!isExisting(error62)) throw error62;
-      try {
-        if (Date.now() - fs2.statSync(lockDir).mtimeMs > lockStaleMs) {
-          fs2.rmdirSync(lockDir);
-          continue;
-        }
-      } catch {
-        continue;
-      }
-      if (Date.now() >= deadline)
-        throw new Error(`session lock held too long: ${lockDir}`);
-      sleepSync(LOCK_POLL_MS);
-    }
-  }
-  try {
-    return work();
-  } finally {
-    try {
-      fs2.rmdirSync(lockDir);
-    } catch {
-    }
-  }
-}
-function sliceOf(file2, slice) {
-  const parsed = slice.schema.safeParse(file2[slice.key] ?? {});
-  return parsed.success ? parsed.data : slice.schema.parse({});
-}
-var lockDirOf = (dataDir, sessionId) => `${sessionFileOf(dataDir, sessionId)}.lock`;
-function createSessionStore(dataDir, lockOptions = {}) {
-  const read = (sessionId) => {
-    const parsed = fileSchema.safeParse(
-      readJson(sessionFileOf(dataDir, sessionId))
-    );
-    return parsed.success ? parsed.data : {};
-  };
-  return {
-    load: (sessionId, slice) => sliceOf(read(sessionId), slice),
-    update(sessionId, slice, change) {
-      return withLock(lockDirOf(dataDir, sessionId), lockOptions, () => {
-        const file2 = read(sessionId);
-        const next = change(sliceOf(file2, slice));
-        writeJsonAtomic(sessionFileOf(dataDir, sessionId), {
-          ...file2,
-          [slice.key]: next
-        });
-        return next;
-      });
-    }
-  };
-}
-
 // src/hooks/user-prompt-submit/state.ts
 var promptsSlice = sessionSlice(
   "prompts",
@@ -19938,8 +20001,24 @@ var promptsSlice = sessionSlice(
 );
 
 // src/hooks/stop/handle.ts
+function markUnansweredLook(sessionId, deps) {
+  let openStep;
+  deps.store.update(sessionId, lookSlice, (current) => {
+    openStep = void 0;
+    const look = current.pendingLook;
+    if (!look?.instructedAt || look.checkedAt) return current;
+    openStep = look.step ?? "cold-start";
+    if (look.turnEndedAt) return current;
+    return {
+      ...current,
+      pendingLook: { ...look, turnEndedAt: deps.clock.now().toISOString() }
+    };
+  });
+  return openStep === void 0 ? void 0 : { open_look: openStep };
+}
 async function handleStop(input2, deps) {
   if (!deps.flags.look) return { output: silent };
+  const open2 = markUnansweredLook(input2.session_id, deps);
   const { turns } = deps.store.load(input2.session_id, promptsSlice);
   const usage = turnUsageOf(deps.transcript.rows(input2.transcript_path));
   return {
@@ -19948,6 +20027,7 @@ async function handleStop(input2, deps) {
       outcome: "noop",
       turn: turns,
       stop_hook_active: input2.stop_hook_active ?? false,
+      ...open2 ?? {},
       ...usage ? { turn_usage: usage } : {}
     }
   };

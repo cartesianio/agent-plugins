@@ -21,3 +21,5 @@ Glider, and publish your own, without leaving Claude. Ask in plain words, or use
   released to your whole company at once or held back for testing.
 - `/glider:release <name> <version>` releases a version of a Skill you
   authored to everyone in your company, or rolls back to an earlier one.
+- `/glider:unpublish <name>` takes a Skill you authored out of your company's
+  catalog, keeping its versions; releasing a version brings it back.

@@ -16,9 +16,17 @@ words:
 - "Which company Skills do I have?" shows which you have, at which versions,
   and whether each is current, has an update, is pinned or is no longer
   offered.
-- "Remove security-review" gives the steps to remove a Skill on the surface you
-  are using.
+- "Remove security-review" gives the steps to remove it on ChatGPT's Skills
+  page. In the desktop app, Glider removes its own copy from your computer.
 - "Publish this Skill" publishes a Skill you wrote as a new version, released
   to your whole company at once or held back for testing.
 - "Release security-review 1.3.0" releases a version of a Skill you authored to
   everyone in your company, or rolls back to an earlier one.
+- "Unpublish security-review" takes a Skill you authored out of your company's
+  catalog, keeping its versions; releasing a version brings it back.
+
+When you start a new task, Glider also checks whether your company offers a
+Skill for it and, if one fits, shows it as a card in the reply. The check
+sends Glider a one-sentence, anonymized description of the task and the names
+of the company Skills already used or suggested in the conversation, so it
+doesn't suggest them again. Nothing else from the conversation is sent.

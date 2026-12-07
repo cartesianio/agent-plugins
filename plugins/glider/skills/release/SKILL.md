@@ -29,8 +29,8 @@ Call the Glider `get` tool with `name` only. Do not repeat the result's own
 `instructions` line.
 
 - **A result**: its `version` is the released version. Go on to step 3.
-- **`not_offered`**: nothing of that name is released yet. Go on to step 3
-  as a first release.
+- **`not_offered`**: nothing of that name is released now, either never or
+  since it was unpublished. Go on to step 3.
 - Any other error: follow "When a Glider tool returns an error" below.
 
 ## 3. Ask in one line, every time
@@ -39,7 +39,7 @@ Always ask before releasing, even when the user ran `/glider:release` or
 already said yes in their request. Ask exactly one of these lines and wait:
 
 - Released version differs: `Release <version> of <name> to everyone? It replaces <released version>.`
-- Nothing released yet: `Release <version> of <name> to everyone? It is the first release.`
+- Nothing released now: `Release <version> of <name> to everyone? Nothing of it is released now.`
 - Released version is the one asked for: `Release <version> of <name> to everyone? It is already the released version, so nothing will change.`
 
 Say nothing else with the question. If the user says anything but yes, do
@@ -51,7 +51,7 @@ On yes, call the Glider `release` tool with `name` and `version`. Do not repeat
 the result's own `instructions` line. Report from the result's
 `previous_version` and `version`, with exactly one line:
 
-- `null`: `Glider: <name> <version> is released, its first release. Everyone in your company sees it in /glider:list.`
+- `null`: `Glider: <name> <version> is released. Everyone in your company sees it in /glider:list.`
 - Same as `version`: `Glider: <name> <version> was already the released version, so nothing changed.`
 - Another version: `Glider: <name> <version> is released, replacing <previous_version>. To roll back, run /glider:release <name> <previous_version>.`
 

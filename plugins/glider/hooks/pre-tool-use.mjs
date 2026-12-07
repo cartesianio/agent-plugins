@@ -263,7 +263,7 @@ var TECH_NAMES = [
   "Zendesk",
   "Zoom"
 ];
-var COMMON_WORDS = ["I"];
+var COMMON_WORDS = ["I", "Skill", "Skills"];
 function tokensOf(name) {
   return name.split(/\s+/).map((token) => token.toLowerCase());
 }
@@ -20310,6 +20310,10 @@ var pendingLookSchema = external_exports.object({
   instructedAt: external_exports.string().optional(),
   // When the model's call passed the check at egress (PreToolUse).
   checkedAt: external_exports.string().optional(),
+  // When a Stop hook saw the turn end without the call. Only the next prompt
+  // ends the look: a sibling Stop hook that blocks continues the same turn,
+  // and the call may still come in it.
+  turnEndedAt: external_exports.string().optional(),
   // The prompt number and cascade step that started the look.
   turn: external_exports.number().int().nonnegative().optional(),
   step: external_exports.string().optional(),
