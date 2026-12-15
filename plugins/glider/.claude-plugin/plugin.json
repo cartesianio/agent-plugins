@@ -1,9 +1,19 @@
 {
   "name": "glider",
+  "displayName": "glider",
   "description": "Find, install, update, pin, check, publish, release, unpublish and remove your company's Skills from inside Claude, one command per action: /glider:list, /glider:search, /glider:install, /glider:update, /glider:pin, /glider:status, /glider:publish, /glider:release, /glider:unpublish and /glider:remove.",
   "author": {
-    "name": "Glider",
-    "email": "support@cartesian.io"
+    "name": "glider",
+    "email": "hello@glider.build"
+  },
+  "icon": "./assets/glider-mark.svg",
+  "documentationUrl": "https://docs.glider.build",
+  "repository": "https://github.com/cartesianio/agent-plugins",
+  "network": {
+    "hosts": [
+      "mcp.glider.build",
+      "packages.glider.build"
+    ]
   },
   "license": "Apache-2.0",
   "keywords": [
@@ -21,5 +31,5 @@
     "release",
     "unpublish"
   ],
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

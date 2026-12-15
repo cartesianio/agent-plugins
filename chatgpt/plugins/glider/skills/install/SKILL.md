@@ -392,6 +392,11 @@ lines and stop:
 2. `Download [<file_name>](<download.url>). The link lasts until <download.expires_at as HH:MM UTC>.`
 3. `On [Skills](https://chatgpt.com/skills), click **+**, then **Upload from your computer**, and choose the file. If ChatGPT says the Skill already exists, click **Replace existing**.`
 
+Copy `download.url` from the `download` result character for character,
+whole. Write the address only inside the link's parentheses, and never write a
+stand-in such as `PLACEHOLDER` for it: if you no longer have the exact address,
+call `download` again and use the new one.
+
 Say nothing about the store or git. If the user later says the
 link has expired or asks for it again, call `download` again and give the new
 link in the same three lines. Never give a link whose `download.expires_at`

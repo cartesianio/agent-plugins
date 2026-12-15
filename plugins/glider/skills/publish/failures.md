@@ -61,11 +61,20 @@ zip is kept for at least a day: a lapsed link needs no new `upload`.
     `Glider: "<version>" isn't a version Glider can publish. A version is three numbers such as 1.2.0, with no leading zeros and no suffix. Nothing was published. Which version should it be?`
     With the answer, run step 7 again from `upload` with that version and the
     same zip, without showing the summary again.
-  - **Bad metadata** (too many use cases or setup requirements
+  - **Bad metadata** (too many use cases, keywords or setup requirements
     (`environment_requirements`), or one too long; the uploaded zip is kept):
-    shorten each entry over 200 characters and keep the first 10, then call `publish` alone, once, with
-    the corrected lists. Do not `upload` or `PUT` again. On success, report
-    as in step 8 and add one line saying what you changed.
+    fix what the message names, so every list fits its limits: at most 10
+    use cases and 10 setup requirements of up to 200 characters each, and at
+    most 20 keywords of one to four words and up to 64 characters each. Keep
+    the first entries of a list that is too long, shorten a use case or setup
+    requirement that is too long, and drop every keyword that is too long.
+    When the message says a keyword has too many words, drop each keyword
+    with more than four words counted as Glider counts them, split at every
+    character other than a letter, a digit, or `.`, `-`, `#` or `+` inside a
+    word ("CI/CD pipeline as code" and "one:two:three:four:five" are five).
+    Then call `publish` alone, once, with the corrected lists. Do not
+    `upload` or `PUT` again. On success, report as in step 8 and add one line
+    saying what you changed.
   - **Bad package** (this Skill can't be published; this upload has been
     removed): do not retry. Put what was wrong, and how to fix it, in your
     own words from the message:

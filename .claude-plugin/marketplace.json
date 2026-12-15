@@ -1,9 +1,9 @@
 {
   "name": "agent-plugins",
-  "description": "Glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills from inside Claude.",
+  "description": "glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills from inside Claude.",
   "owner": {
-    "name": "Glider",
-    "email": "support@cartesian.io"
+    "name": "glider",
+    "email": "hello@glider.build"
   },
   "plugins": [
     {

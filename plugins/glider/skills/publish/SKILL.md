@@ -112,6 +112,18 @@ theirs instead, without a leading `v`. Do not judge its format yourself.
 - **Use cases**: draft them from the body of `SKILL.md`: short phrases saying
   when the Skill helps, such as "Writing a commit message". At most 10, each
   at most 200 characters.
+- **Keywords**: draft them from the body of `SKILL.md`: the specific terms
+  someone would name when they need the Skill, such as the apps, tools, file
+  formats, services and industry or domain terms it covers ("excel", "pivot
+  table", "nda", "due diligence", "payroll", "performance review", "soc 2",
+  "pulumi"). At most 20, each one to four words and at most 64 characters.
+  Glider counts a word as a run of letters and digits that may hold `.`,
+  `-`, `#` or `+` inside it; every other character, such as a space, `/`,
+  `&`, `:`, `,`, `_`, a bracket or an apostrophe, separates words. So
+  "CI/CD" and "snake_case" are two words each, while "node.js",
+  "e-commerce" and "c++" are one each. Leave
+  out generic words such as "document", "help" or "workflow". Glider matches
+  them against what people ask for, to recommend the Skill.
 - **Environment requirements**: only what the user stated the Skill needs
   from where it runs, such as "Code execution". If they stated none, the list
   is empty: do not draft any and do not ask.
@@ -124,7 +136,13 @@ theirs instead, without a leading `v`. Do not judge its format yourself.
 
 ## 5. Show the summary
 
-Show this once, as plain text, and stop for the user's answer:
+Show this once, as plain text, and end your turn after "Publish it?", even
+on a host that runs without stopping for the user. Don't call the `upload`,
+`publish` or `release` tool until the user answers yes to the latest summary.
+"Yes", "publish it" or "go ahead" in answer to "Publish it?" is a yes. Never
+take silence or an earlier request, such as "publish this", as a yes. After a
+no or "not yet", a later request to publish starts over: show the whole
+summary again and end your turn after "Publish it?".
 
 ```
 Glider is ready to publish:
@@ -134,6 +152,7 @@ Version: <version> (<follows the released v<released version> | a new Skill>)
 Description: <description>
 Use cases:
 - <use case>
+Keywords: <keywords, joined with ", ">
 Environment requirements: <requirements, joined with "; ">
 Release: <released at once to your whole company | held back until you release it>
 Folder: <path> (<file count> files)
@@ -146,7 +165,7 @@ Leave the "Environment requirements" line out when the list is empty.
 The user may correct it in words. After any correction show the whole summary
 again and stop for their answer.
 
-- **Version, use cases, environment requirements, release**: change the
+- **Version, use cases, keywords, environment requirements, release**: change the
   summary. Nothing is written to the folder.
 - **Description or name**: these come from `SKILL.md`, so a correction is an
   edit to its frontmatter. Say so in one line and offer to make the edit. On
@@ -198,9 +217,10 @@ below gives you. If a step fails, follow "When a step fails" below.
    ```
 
 3. Call the Glider `publish` tool with exactly `name`, `version`,
-   `use_cases`, `environment_requirements` (an empty list when there are
-   none) and `release` (`true`, or `false` when held back). It takes no
-   other argument.
+   `use_cases`, `keywords`, `environment_requirements` (an empty list when
+   there are none) and `release` (`true`, or `false` when held back). It
+   takes no other argument. If the tool's input has no `keywords` argument,
+   leave `keywords` out: Glider refuses arguments it does not know.
 
 A successful `publish` result gives `name`, `version`, `released`,
 `previous_version`, `description` and `file_count`. The version now exists

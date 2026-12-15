@@ -1,15 +1,30 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "glider",
+  "repository": "https://github.com/cartesianio/agent-plugins",
   "license": "Apache-2.0",
-  "version": "0.1.6",
-  "description": "Glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills.",
+  "version": "0.1.7",
+  "description": "glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills.",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Glider",
+        "displayName": "glider",
         "shortDescription": "Your company's Skills",
-        "longDescription": "Glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills."
+        "longDescription": "glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills.",
+        "developerName": "glider",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "What Skills does my company have?",
+          "Is there a Skill for a security review?",
+          "How do I share a Skill I made with my company?"
+        ],
+        "brandColor": "#F26B1D",
+        "composerIcon": "./assets/glider-mark.svg",
+        "logo": "./assets/glider-mark.svg"
       }
     }
   }

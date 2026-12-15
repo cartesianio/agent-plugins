@@ -27,9 +27,12 @@ If it does not start something new, stop here and do the user's task.
 1. Find Glider's `recommend` tool. If it is listed only by name, waiting to
    be loaded, load it. If no `recommend` tool is listed at all, stop here and
    do the user's task. Say nothing about Glider.
-2. Write the Intent: one English sentence describing the capability the task
-   needs, in general terms, naming technologies freely. Leave out every
-   repository, file, ticket, customer, person, email address, URL and secret.
+2. Write the Intent: one English sentence naming the task the user asked for,
+   in general terms, naming technologies freely. Add no source, method or step
+   the user didn't mention. Leave out every repository, file, ticket, customer,
+   person, email address, URL and secret. For example, write "Add full-text
+   search to a Django app.", not "Add Elasticsearch to a Django app with a
+   nightly job that reindexes my product table."
 3. Call `recommend` once with only these parameters:
    - `intent`: that sentence.
    - `used`: the names of the company Skills already used in this

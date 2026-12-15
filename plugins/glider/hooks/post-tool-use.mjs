@@ -19982,7 +19982,6 @@ import { text } from "node:stream/consumers";
 
 // src/runtime/build-flags.ts
 var buildFlags = {
-  look: false,
   acceptHeadless: false
 };
 

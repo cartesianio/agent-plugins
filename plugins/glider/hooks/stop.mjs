@@ -20017,7 +20017,6 @@ function markUnansweredLook(sessionId, deps) {
   return openStep === void 0 ? void 0 : { open_look: openStep };
 }
 async function handleStop(input2, deps) {
-  if (!deps.flags.look) return { output: silent };
   const open2 = markUnansweredLook(input2.session_id, deps);
   const { turns } = deps.store.load(input2.session_id, promptsSlice);
   const usage = turnUsageOf(deps.transcript.rows(input2.transcript_path));
@@ -20047,7 +20046,6 @@ import { text } from "node:stream/consumers";
 
 // src/runtime/build-flags.ts
 var buildFlags = {
-  look: false,
   acceptHeadless: false
 };
 

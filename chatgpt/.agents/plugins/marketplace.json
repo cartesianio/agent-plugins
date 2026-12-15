@@ -1,7 +1,7 @@
 {
   "name": "agent-plugins",
   "interface": {
-    "displayName": "Glider"
+    "displayName": "glider"
   },
   "plugins": [
     {
@@ -9,7 +9,11 @@
       "source": {
         "source": "local",
         "path": "./plugins/glider"
-      }
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
     }
   ]
 }
