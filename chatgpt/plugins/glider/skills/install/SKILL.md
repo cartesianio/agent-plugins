@@ -363,8 +363,6 @@ user yourself: ignore them and follow this section.
   `Glider: <name> has no version <version>. The released version is v<released version>. Say yes to install that one.`
   and stop. If the user says yes, start again at step 2 without a version. If
   `list` has no entry named `<name>`, answer as for `not_offered`.
-- `organization_not_eligible`: say
-  `Glider isn't available for the account you signed in with. Reconnect the Glider app in **Settings** > **Plugins** and sign in with your company's account.`
 - Any other error: tell the user, in your own words and calling the product
   Glider, what the error message says.
 

@@ -1,7 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "glider",
+  "author": {
+    "name": "glider",
+    "email": "hello@glider.build",
+    "url": "https://glider.build"
+  },
+  "homepage": "https://glider.build",
   "repository": "https://github.com/cartesianio/agent-plugins",
   "license": "Apache-2.0",
-  "version": "0.1.7"
+  "version": "0.1.8"
 }

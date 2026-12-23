@@ -4,10 +4,14 @@
   "description": "Find, install, update, pin, check, publish, release, unpublish and remove your company's Skills from inside Claude, one command per action: /glider:list, /glider:search, /glider:install, /glider:update, /glider:pin, /glider:status, /glider:publish, /glider:release, /glider:unpublish and /glider:remove.",
   "author": {
     "name": "glider",
-    "email": "hello@glider.build"
+    "email": "hello@glider.build",
+    "url": "https://glider.build"
   },
+  "homepage": "https://glider.build",
   "icon": "./assets/glider-mark.svg",
   "documentationUrl": "https://docs.glider.build",
+  "privacyPolicyUrl": "https://glider.build/privacy-policy",
+  "termsOfServiceUrl": "https://glider.build/terms-of-use",
   "repository": "https://github.com/cartesianio/agent-plugins",
   "network": {
     "hosts": [
@@ -31,5 +35,5 @@
     "release",
     "unpublish"
   ],
-  "version": "0.1.7"
+  "version": "0.1.8"
 }

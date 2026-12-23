@@ -53,8 +53,8 @@ zip is kept for at least a day: a lapsed link needs no new `upload`.
 - **`invalid_name`**: say `Glider: "<name>" can't be a Skill's name.`, then
   in your own words what the message says a valid name looks like, then
   `Nothing was published. Change the name in the Skill's frontmatter and ask again.`
-- **`not_owner`**. Never name or guess the owner:
-  `Glider: <name> belongs to someone else in your company, so you can't publish a version of it. Nothing was published. Change the name in the Skill's frontmatter to publish it as your own Skill, or ask its owner to publish this version.`
+- **`not_owner`**. Never name or guess the author:
+  `Glider: <name> belongs to someone else in your company, so you can't publish a version of it. Nothing was published. Change the name in the Skill's frontmatter to publish it as your own Skill, or ask its author to publish this version.`
 - **`invalid_package`** is one of three cases, told apart by the message:
   - **Bad version** (the version is not a valid version): keep the temporary
     folder, ask and wait:

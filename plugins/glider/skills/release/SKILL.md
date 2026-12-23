@@ -11,7 +11,7 @@ The user asked to release: `$ARGUMENTS`
 Releasing makes one published version of a Skill the released version: the
 one everyone in the company sees in `/glider:list` and gets when they install
 or update. Releasing an earlier version is the rollback; nothing is deleted.
-Only the Skill's owner can release it.
+Only the Skill's author can release it.
 
 ## 1. Work out the name and version
 
@@ -75,8 +75,8 @@ section. Never show the raw error.
   `Glider: <name> isn't a valid Skill name.` and then, in your own words, what
   the message says a valid name looks like.
 - `not_owner`: say
-  `Glider: <name> belongs to someone else in your company, so you can't release it. Ask its owner to release it.`
-  Never name or guess the owner.
+  `Glider: <name> belongs to someone else in your company, so you can't release it. Ask its author to release it.`
+  Never name or guess the author.
 - `retry_later` saying the Skill is being removed from the organization: do
   not retry. Say
   `Glider: <name> is being removed from your company, so nothing was released. Only Glider staff can finish removing it; contact them if it stays stuck.`

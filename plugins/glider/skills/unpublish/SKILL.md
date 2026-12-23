@@ -11,8 +11,8 @@ The user asked to unpublish: `$ARGUMENTS`
 Unpublishing takes a Skill out of the company's catalog: nobody finds it by
 listing or searching, nobody gets it by installing without naming a version,
 and installed copies show as no longer offered. Nothing is deleted: every
-published version and the name stay the owner's, and releasing any version
-brings it back. Only the Skill's owner can unpublish it.
+published version and the name stay the author's, and releasing any version
+brings it back. Only the Skill's author can unpublish it.
 
 ## 1. Work out the name
 
@@ -20,8 +20,12 @@ brings it back. Only the Skill's owner can unpublish it.
 - Otherwise take it from the user's words. Catalog names are lowercase words
   joined by hyphens: map "the security review Skill" to `security-review`.
 - If the name is missing, ask for it in one line and stop.
-- If the user asked to delete the Skill for good, say in one line that
-  unpublishing hides it but keeps every version, and ask whether to go on.
+- If the user asked to delete the Skill for good, say that only its first
+  publisher can, in the Glider hub: open app.glider.build, go to
+  All packages, open the Skill and click **Delete**. A Skill that isn't
+  released has no page there. Then say in one line that unpublishing hides
+  it but keeps every version, and that deleting it later then means
+  releasing a version first. Ask whether to unpublish instead.
 
 ## 2. Ask in one line, every time
 
@@ -62,8 +66,8 @@ section. Never show the raw error.
   `Glider: <name> isn't a valid Skill name.` and then, in your own words, what
   the message says a valid name looks like.
 - `not_owner`: say
-  `Glider: <name> belongs to someone else in your company, so you can't unpublish it. Ask its owner to unpublish it.`
-  Never name or guess the owner.
+  `Glider: <name> belongs to someone else in your company, so you can't unpublish it. Ask its author to unpublish it.`
+  Never name or guess the author.
 - `retry_later`: call the same tool once more, right away, with the same
   arguments, writing nothing before or between the calls. If it succeeds,
   carry on as if the first call had worked. If it fails the same way, say

@@ -18,6 +18,11 @@ connector unless the user is removing Glider.
 
 - If the user named nothing, ask which Skill they want to remove and stop.
 - If they named Glider itself, follow "Removing Glider" below.
+- If they want to delete a Skill from their company's catalog for everyone,
+  not remove it from their own account, say that only its first publisher
+  can, in the Glider hub: open app.glider.build, go to All packages, open
+  the Skill and click **Delete**. A Skill that isn't released has no page
+  there. Then stop.
 - Otherwise find the Skill in your skill list. A company Skill installed
   through Glider has a description ending with `(glider <name> v<version>)`.
   Use the Skill's name exactly as the skill list shows it, because that is the

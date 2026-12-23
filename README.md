@@ -1,8 +1,9 @@
 # Glider by Cartesian
 
-Glider by [Cartesian](https://cartesian.io) brings your company's Skills into
-the AI assistant you already use. Ask in plain words to find, install, update
-and remove them. On Claude you can also use `/glider:` commands.
+[Glider](https://glider.build) by [Cartesian](https://cartesian.io) brings your
+company's Skills and agents into the AI assistant you already use. Ask in plain
+words to find, install, update and remove them. On Claude you can also use
+`/glider:` commands.
 
 ## Install
 

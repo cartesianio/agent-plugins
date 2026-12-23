@@ -3,7 +3,8 @@
   "description": "glider: find, install, update, pin, publish, release, unpublish and remove your company's Skills from inside Claude.",
   "owner": {
     "name": "glider",
-    "email": "hello@glider.build"
+    "email": "hello@glider.build",
+    "url": "https://glider.build"
   },
   "plugins": [
     {
